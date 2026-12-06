@@ -65,6 +65,59 @@ int progress_bar_darts(size_t current, size_t total) {
   return progress_bar("emitting double-array", current, total);
 }
 
+void validateContextIDs(const ContextID &cid,
+                        const Connector &matrix,
+                        const std::string &left_id_file,
+                        const std::string &right_id_file) {
+  CHECK_DIE(!cid.left_ids().empty())
+      << "Context ID file(" << left_id_file << ") is empty";
+  CHECK_DIE(!cid.right_ids().empty())
+      << "Context ID file(" << right_id_file << ") is empty";
+
+  // Connector stores matrix dimensions as (previous right-context size,
+  // next left-context size), so left-id.def values index
+  // [0, matrix.right_size()) and right-id.def values index
+  // [0, matrix.left_size()). Checking ID range and full coverage instead of
+  // raw entry counts supports dictionaries where multiple context features
+  // share the same ID (such as UniDic 3.1.0) while still rejecting mismatched
+  // or truncated context ID files.
+  const size_t max_left_id = matrix.right_size();
+  std::vector<unsigned char> seen_left(max_left_id, 0);
+  size_t unique_left = 0;
+  for (std::map<std::string, int>::const_iterator it = cid.left_ids().begin();
+       it != cid.left_ids().end(); ++it) {
+    CHECK_DIE(it->second >= 0 && static_cast<size_t>(it->second) < max_left_id)
+        << "Context ID file(" << left_id_file << ") contains out-of-range ID "
+        << it->second << " (expected [0, " << max_left_id << "))";
+    const size_t id = static_cast<size_t>(it->second);
+    if (!seen_left[id]) {
+      seen_left[id] = 1;
+      ++unique_left;
+    }
+  }
+  CHECK_DIE(unique_left == max_left_id)
+      << "Context ID file(" << left_id_file << ") defines " << unique_left
+      << " unique IDs (expected " << max_left_id << ")";
+
+  const size_t max_right_id = matrix.left_size();
+  std::vector<unsigned char> seen_right(max_right_id, 0);
+  size_t unique_right = 0;
+  for (std::map<std::string, int>::const_iterator it = cid.right_ids().begin();
+       it != cid.right_ids().end(); ++it) {
+    CHECK_DIE(it->second >= 0 && static_cast<size_t>(it->second) < max_right_id)
+        << "Context ID file(" << right_id_file << ") contains out-of-range ID "
+        << it->second << " (expected [0, " << max_right_id << "))";
+    const size_t id = static_cast<size_t>(it->second);
+    if (!seen_right[id]) {
+      seen_right[id] = 1;
+      ++unique_right;
+    }
+  }
+  CHECK_DIE(unique_right == max_right_id)
+      << "Context ID file(" << right_id_file << ") defines " << unique_right
+      << " unique IDs (expected " << max_right_id << ")";
+}
+
 #if defined(__cplusplus) && __cplusplus >= 201103L
 #  define HAS_STD_FUNCTION 1
 #else
@@ -196,14 +249,7 @@ bool Dictionary::assignUserDictionaryCosts(
 
   cid.open(left_id_file.c_str(),
            right_id_file.c_str(), &config_iconv);
-  CHECK_DIE(cid.left_size()  == matrix.left_size() &&
-            cid.right_size() == matrix.right_size())
-      << "Context ID files("
-      << left_id_file
-      << " or "
-      << right_id_file << " may be broken: "
-      << cid.left_size() << " " << matrix.left_size() << " "
-      << cid.right_size() << " " << matrix.right_size();
+  validateContextIDs(cid, matrix, left_id_file, right_id_file);
 
   std::ofstream ofs(output);
   CHECK_DIE(ofs) << "permission denied: " << output;
@@ -369,12 +415,7 @@ bool Dictionary::compile(const Param &param,
           cid.reset(new ContextID);
           cid->open(left_id_file.c_str(),
                     right_id_file.c_str(), &config_iconv);
-          CHECK_DIE(cid->left_size()  == matrix.left_size() &&
-                    cid->right_size() == matrix.right_size())
-              << "Context ID files("
-              << left_id_file
-              << " or "
-              << right_id_file << " may be broken";
+          validateContextIDs(*cid, matrix, left_id_file, right_id_file);
         }
 
         lid = cid->lid(lfeature.c_str());
