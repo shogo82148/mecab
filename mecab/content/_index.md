@@ -87,6 +87,9 @@ MeCab に至るまでの形態素解析器開発の歴史等は[こちら]({{<re
 
 ## 新着情報 {#news}
 
+- **2026-12-07** MeCab 0.996.16
+  - [非正方行列や共有コンテキスト ID を持つ辞書 (UniDic 2.3.0 以降など) でユーザー辞書のビルド・コスト付与ができない不具合を修正](https://github.com/shogo82148/mecab/pull/435)
+  - [Python の free-threaded ビルド (3.14t / 3.15t) 向けの wheel を追加](https://github.com/shogo82148/mecab/pull/421)
 - **2026-10-25** MeCab 0.996.15
   - [部分解析モードで制約を満たす形態素が作れない入力を与えるとプロセスが終了する不具合を修正](https://github.com/shogo82148/mecab/pull/412)
   - [不正なモデルファイルを読み込む際のサイズ・ヘッダーの検証を強化](https://github.com/shogo82148/mecab/pull/411)
@@ -240,34 +243,34 @@ MeCab に至るまでの形態素解析器開発の歴史等は[こちら]({{<re
 
 - **MeCab** はフリーソフトウェアです．[GPL v2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt)(the GNU General Public License Version 2.0), [LGPL](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt)(Lesser GNU General Public License Version 2.1), または [三条項BSD](https://spdx.org/licenses/BSD-3-Clause.html) ライセンスに従って本ソフトウェアを使用,再配布することができます。 詳細は COPYING, GPL, LGPL, BSD各ファイルを参照して下さい．
 
-- [v0.996.15](https://github.com/shogo82148/mecab/releases/tag/v0.996.15)
+- [v0.996.16](https://github.com/shogo82148/mecab/releases/tag/v0.996.16)
 
 ### MeCab 本体
 
 - Source
-  - mecab-0.996.15.tar.gz: [ダウンロード](https://github.com/shogo82148/mecab/releases/download/v0.996.15/mecab-0.996.15.tar.gz)
+  - mecab-0.996.16.tar.gz: [ダウンロード](https://github.com/shogo82148/mecab/releases/download/v0.996.16/mecab-0.996.16.tar.gz)
   - 辞書は含まれていません. 動作には別途辞書が必要です。
 - Binary package for MS-Windows
-  - mecab-msvc-x64-0.996.15.zip: [64bit版ダウンロード](https://github.com/shogo82148/mecab/releases/download/v0.996.15/mecab-msvc-x64-0.996.15.zip)
-  - mecab-msvc-x86-0.996.15.zip: [32bit版ダウンロード](https://github.com/shogo82148/mecab/releases/download/v0.996.15/mecab-msvc-x86-0.996.15.zip)
+  - mecab-msvc-x64-0.996.16.zip: [64bit版ダウンロード](https://github.com/shogo82148/mecab/releases/download/v0.996.16/mecab-msvc-x64-0.996.16.zip)
+  - mecab-msvc-x86-0.996.16.zip: [32bit版ダウンロード](https://github.com/shogo82148/mecab/releases/download/v0.996.16/mecab-msvc-x86-0.996.16.zip)
   - Windows 版には コンパイル済みの IPA 辞書が含まれています
 
 ### MeCab 用の辞書
 
 - IPA 辞書
-  - IPA 辞書, IPAコーパス に基づき [CRF][CRF] でパラメータ推定した辞書です。 **(推奨)** [ダウンロード](https://github.com/shogo82148/mecab/releases/download/v0.996.15/mecab-ipadic-2.7.0-20070801.tar.gz)
+  - IPA 辞書, IPAコーパス に基づき [CRF][CRF] でパラメータ推定した辞書です。 **(推奨)** [ダウンロード](https://github.com/shogo82148/mecab/releases/download/v0.996.16/mecab-ipadic-2.7.0-20070801.tar.gz)
 - JUMAN 辞書
-  - JUMAN 辞書, 京都コーパスに基づき [CRF][CRF] でパラメータ推定した辞書です。 [ダウンロード](https://github.com/shogo82148/mecab/releases/download/v0.996.15/mecab-jumandic-7.0-20130310.tar.gz)
+  - JUMAN 辞書, 京都コーパスに基づき [CRF][CRF] でパラメータ推定した辞書です。 [ダウンロード](https://github.com/shogo82148/mecab/releases/download/v0.996.16/mecab-jumandic-7.0-20130310.tar.gz)
 - Unidic 辞書
   - Unidic 辞書, BCCWJコーパスに基づき CRF でパラーメータ推定した辞書です。[ダウンロード](https://clrd.ninjal.ac.jp/unidic/)
 
 ### perl/ruby/python/java バインディング
 
-- [Perlダウンロード](https://github.com/shogo82148/mecab/releases/download/v0.996.15/mecab-perl-0.996.15.tar.gz)
-- [Rubyダウンロード](https://github.com/shogo82148/mecab/releases/download/v0.996.15/mecab-ruby-0.996.15.tar.gz)
-- [Pythonダウンロード](https://github.com/shogo82148/mecab/releases/download/v0.996.15/mecab-python-0.996.15.tar.gz)
+- [Perlダウンロード](https://github.com/shogo82148/mecab/releases/download/v0.996.16/mecab-perl-0.996.16.tar.gz)
+- [Rubyダウンロード](https://github.com/shogo82148/mecab/releases/download/v0.996.16/mecab-ruby-0.996.16.tar.gz)
+- [Pythonダウンロード](https://github.com/shogo82148/mecab/releases/download/v0.996.16/mecab-python-0.996.16.tar.gz)
   - [ビルド済みのwheelsがPyPIから利用可能](https://pypi.org/project/mecab/)です。
-- [Javaダウンロード](https://github.com/shogo82148/mecab/releases/download/v0.996.15/mecab-java-0.996.15.tar.gz)
+- [Javaダウンロード](https://github.com/shogo82148/mecab/releases/download/v0.996.16/mecab-java-0.996.16.tar.gz)
 
 ## インストール {#install}
 
