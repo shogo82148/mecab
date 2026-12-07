@@ -28,8 +28,15 @@ bool open_map(const char *filename,
     if (iconv) {
       iconv->convert(&pos);
     }
-    cmap->insert(std::pair<std::string, int>
-                 (pos, std::atoi(col[0])));
+    const int id = std::atoi(col[0]);
+    std::pair<std::map<std::string, int>::iterator, bool> result =
+        cmap->insert(std::pair<std::string, int>(pos, id));
+    // The same feature listed twice with the same ID is harmless and is
+    // accepted. Listing it with a different ID is ambiguous: the later line
+    // used to be ignored silently, so reject it explicitly.
+    CHECK_DIE(result.second || result.first->second == id)
+        << filename << ": conflicting context IDs for the same feature: "
+        << pos << " (" << result.first->second << " and " << id << ")";
   }
   return true;
 }
