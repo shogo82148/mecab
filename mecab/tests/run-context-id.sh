@@ -265,3 +265,39 @@ cat > "$dic_missing_right/right-id.def" <<'EOF'
 2 A
 EOF
 expect_fail "right_missing" "$dic_missing_right"
+
+# 5. A feature listed twice with different IDs must be rejected by
+#    ContextID::open() instead of silently keeping the first line.
+#    A duplicate with the same ID is harmless and must still be accepted.
+dic_dup_left="$tmpdir/dic_dup_left"
+cp -r "$dic1" "$dic_dup_left"
+cat > "$dic_dup_left/left-id.def" <<'EOF2'
+0 BOS/EOS
+1 A
+0 A
+EOF2
+expect_fail "left_dup_conflict" "$dic_dup_left"
+
+dic_dup_right="$tmpdir/dic_dup_right"
+cp -r "$dic1" "$dic_dup_right"
+cat > "$dic_dup_right/right-id.def" <<'EOF2'
+0 BOS/EOS
+1 R1
+2 A
+3 B
+1 A
+EOF2
+expect_fail "right_dup_conflict" "$dic_dup_right"
+
+dic_dup_same="$tmpdir/dic_dup_same"
+cp -r "$dic1" "$dic_dup_same"
+cat > "$dic_dup_same/right-id.def" <<'EOF2'
+0 BOS/EOS
+1 R1
+2 A
+3 B
+2 A
+EOF2
+../src/mecab-dict-index -d "$dic_dup_same" -u "$tmpdir/user_dup_same.dic" \
+  -f utf8 -t utf8 "$tmpdir/user_auto.csv" > "$tmpdir/user_dup_same.log"
+cmp "$tmpdir/user1_auto.dic" "$tmpdir/user_dup_same.dic"
