@@ -70,7 +70,7 @@ jobs:
         working-directory: mecab-ipadic
 
       - name: setup perl ${{ matrix.perl }}
-        uses: shogo82148/actions-setup-perl@v1.44.4
+        uses: shogo82148/actions-setup-perl@v1.44.6
         with:
           perl-version: ${{ matrix.perl }}
       - name: configure C/C++
