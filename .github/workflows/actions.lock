@@ -27,7 +27,7 @@ workflows:
     '.github/workflows/test-darwin-perl.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
-        - 'shogo82148/actions-setup-perl@v1.44.4'
+        - 'shogo82148/actions-setup-perl@v1.44.6'
     '.github/workflows/test-darwin-python.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
@@ -49,7 +49,7 @@ workflows:
     '.github/workflows/test-linux-perl.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
-        - 'shogo82148/actions-setup-perl@v1.44.4'
+        - 'shogo82148/actions-setup-perl@v1.44.6'
     '.github/workflows/test-linux-python.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
@@ -130,8 +130,8 @@ dependencies:
         commit: 'sha1-dded702b094698505298fa97dd589e6cd7f0db38'
         owner_id: 210414
         repo_id: 231208785
-    'shogo82148/actions-setup-perl@v1.44.4':
-        ref: 'v1.44.4'
-        commit: 'sha1-3b59bd33efdae98406a9bc4b75a4aa041e11993a'
+    'shogo82148/actions-setup-perl@v1.44.6':
+        ref: 'v1.44.6'
+        commit: 'sha1-5ea674d4659deeadfc66a192e90a239404c012f2'
         owner_id: 1157344
         repo_id: 205511355
