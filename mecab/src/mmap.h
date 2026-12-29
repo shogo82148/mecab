@@ -171,9 +171,18 @@ template <class T> class Mmap {
 
     text = reinterpret_cast<T *>(p);
 #else
-    text = new T[(length + sizeof(T) - 1) / sizeof(T)];
-    CHECK_FALSE(::read(fd, text, length) == static_cast<ssize_t>(length))
-        << "read() failed: " << filename;
+    // size_t may be narrower than off_t (e.g. wasm32).
+    CHECK_FALSE(static_cast<off_t>(length) == st.st_size)
+        << "file is too large: " << filename;
+
+    text = new T[length / sizeof(T) + (length % sizeof(T) != 0 ? 1 : 0)];
+    const ssize_t nread = ::read(fd, text, length);
+    if (nread != static_cast<ssize_t>(length)) {
+      // Discard the buffer so that close() does not write it back to the file.
+      delete [] text;
+      text = 0;
+    }
+    CHECK_FALSE(text) << "read() failed: " << filename;
 #endif
     ::close(fd);
     fd = -1;
