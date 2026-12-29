@@ -171,8 +171,8 @@ template <class T> class Mmap {
 
     text = reinterpret_cast<T *>(p);
 #else
-    text = new T[length];
-    CHECK_FALSE(::read(fd, text, length) >= 0)
+    text = new T[(length + sizeof(T) - 1) / sizeof(T)];
+    CHECK_FALSE(::read(fd, text, length) == static_cast<ssize_t>(length))
         << "read() failed: " << filename;
 #endif
     ::close(fd);
